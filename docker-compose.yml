@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/emprestimos
+      DATABASE_USERNAME: emprestimos
+      DATABASE_PASSWORD: emprestimos
+      DATABASE_DRIVER: org.postgresql.Driver
+      JWT_SECRET: altere-esta-chave-para-uma-chave-segura-de-producao
+    depends_on: [db]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: emprestimos
+      POSTGRES_USER: emprestimos
+      POSTGRES_PASSWORD: emprestimos
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+volumes:
+  postgres_data:
